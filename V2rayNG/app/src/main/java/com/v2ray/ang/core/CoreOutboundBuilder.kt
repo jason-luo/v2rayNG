@@ -31,6 +31,7 @@ object CoreOutboundBuilder {
             EConfigType.TROJAN -> toOutboundTrojan(profileItem)
             EConfigType.WIREGUARD -> toOutboundWireguard(profileItem)
             EConfigType.HYSTERIA2 -> toOutboundHysteria2(profileItem)
+            EConfigType.AHP -> toOutboundAhp(profileItem)
             EConfigType.HTTP -> toOutboundHttp(profileItem)
             else -> null
         }
@@ -53,6 +54,7 @@ object CoreOutboundBuilder {
                 || protocol.equals(EConfigType.WIREGUARD.name, true)
                 || protocol.equals(EConfigType.HYSTERIA2.name, true)
                 || protocol.equals(EConfigType.HYSTERIA.name, true)
+                || protocol.equals(EConfigType.AHP.name, true)
             ) {
                 muxEnabled = false
             } else if (outbound.streamSettings?.network == NetworkType.XHTTP.type) {
@@ -125,6 +127,12 @@ object CoreOutboundBuilder {
                         servers = null
                     ),
                     streamSettings = OutboundBean.StreamSettingsBean()
+                )
+
+            EConfigType.AHP ->
+                OutboundBean(
+                    protocol = EConfigType.AHP.name.lowercase(),
+                    settings = OutboundBean.OutSettingsBean(),
                 )
 
             else -> null
@@ -685,5 +693,18 @@ object CoreOutboundBuilder {
             return domain
         }
         return resolvedIps.first()
+    }
+
+    private fun toOutboundAhp(profileItem: ProfileItem): OutboundBean? {
+        val outboundBean = createInitOutbound(EConfigType.AHP) ?: return null
+        outboundBean.settings?.let { settings ->
+            settings.address = profileItem.server.orEmpty()
+            settings.port = profileItem.serverPort?.toIntOrNull() ?: 8090
+            settings.cipher = profileItem.method ?: "aes-256-cfb"
+            settings.rsaPublicKey = profileItem.password?.replace("\\n", "\n")?.replace("\\r", "\r")?.trim() ?: ""
+            settings.authKey = profileItem.username ?: ""
+            settings.timeout = 240
+        }
+        return outboundBean
     }
 }

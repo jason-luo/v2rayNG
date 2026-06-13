@@ -299,6 +299,11 @@ class MainActivity : HelperBaseActivity(), NavigationView.OnNavigationItemSelect
             true
         }
 
+        R.id.import_manually_ahp -> {
+            importManually(EConfigType.AHP.value)
+            true
+        }
+
         R.id.export_all -> {
             exportAll()
             true

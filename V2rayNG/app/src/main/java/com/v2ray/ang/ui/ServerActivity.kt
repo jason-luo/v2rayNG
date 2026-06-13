@@ -51,6 +51,10 @@ class ServerActivity : BaseActivity() {
     private val securitys: Array<out String> by lazy {
         resources.getStringArray(R.array.securitys)
     }
+
+    private val ahp_securitys: Array<out String> by lazy {
+        resources.getStringArray(R.array.ahp_securitys)
+    }
     private val shadowsocksSecuritys: Array<out String> by lazy {
         resources.getStringArray(R.array.ss_securitys)
     }
@@ -161,6 +165,7 @@ class ServerActivity : BaseActivity() {
             EConfigType.TROJAN -> R.layout.activity_server_trojan
             EConfigType.WIREGUARD -> R.layout.activity_server_wireguard
             EConfigType.HYSTERIA2 -> R.layout.activity_server_hysteria2
+            EConfigType.AHP -> R.layout.activity_server_ahp
             else -> null
         } ?: return
         setContentViewWithToolbar(layoutId, showHomeAsUp = true, title = (config?.configType ?: createConfigType).toString())
@@ -548,6 +553,8 @@ class ServerActivity : BaseActivity() {
 
         if (config.configType == EConfigType.VMESS) {
             config.method = securitys[sp_security?.selectedItemPosition ?: 0]
+        } else if (config.configType == EConfigType.AHP) {
+            config.method = ahp_securitys[sp_security?.selectedItemPosition ?: 0]
         } else if (config.configType == EConfigType.VLESS) {
             config.method = et_security?.text.toString().trim()
             config.flow = flows[sp_flow?.selectedItemPosition ?: 0]

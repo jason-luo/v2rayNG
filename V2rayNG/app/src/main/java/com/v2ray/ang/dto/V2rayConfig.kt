@@ -92,6 +92,13 @@ data class V2rayConfig(
             var mtu: Int? = null,
             var obfsPassword: String? = null,
             var version: Int? = null,
+            /*AHP*/
+            @SerializedName("rsaPublicKey")
+            var rsaPublicKey: String? = null,
+            var cipher: String? = null,
+            @SerializedName("authKey")
+            var authKey: String? = null,
+            var timeout: Int? = null,
         ) {
 
             data class VnextBean(
